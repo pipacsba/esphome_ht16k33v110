@@ -154,7 +154,7 @@ void HT16K33V110Display::setup() {
   this->auto_intensity_source_->add_on_state_callback([this](float state) { this->calculate_new_intensity(); });
   if (this->auto_intensity_source_->has_state()) { this->calculate_new_intensity(); }
   //ESP_LOGD(TAG, "  Added callback for intensity source '%s'", this->auto_intensity_source_->get_name().c_str());
-  ESP_LOGD(TAG, "  Added callback for intensity source '%s'", LOG_STR_ARG(this->auto_intensity_source_->get_name()));
+  ESP_LOGD(TAG, "  Added callback for intensity source '%s'", LOG_STR_ARG(this->auto_intensity_source_->get_log_name()));
 }
 
 void HT16K33V110Display::dump_config() {
@@ -163,7 +163,7 @@ void HT16K33V110Display::dump_config() {
   if (this->auto_intensity_) 
   {
       //ESP_LOGCONFIG(TAG, "  Intensity is auto adjusted based on %s", this->auto_intensity_source_->get_name().c_str());
-      ESP_LOGCONFIG(TAG, "  Intensity is auto adjusted based on %s", LOG_STR_ARG(this->auto_intensity_source_->get_name()));
+      ESP_LOGCONFIG(TAG, "  Intensity is auto adjusted based on %s", LOG_STR_ARG(this->auto_intensity_source_->get_log_name()));
       ESP_LOGCONFIG(TAG, "  Current intensity: %d", this->intensity_);
   }
   else
