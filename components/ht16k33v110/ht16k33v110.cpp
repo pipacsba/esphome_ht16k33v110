@@ -153,7 +153,8 @@ void HT16K33V110Display::setup() {
 
   this->auto_intensity_source_->add_on_state_callback([this](float state) { this->calculate_new_intensity(); });
   if (this->auto_intensity_source_->has_state()) { this->calculate_new_intensity(); }
-  ESP_LOGD(TAG, "  Added callback for intensity source '%s'", this->auto_intensity_source_->get_name().c_str());  
+  //ESP_LOGD(TAG, "  Added callback for intensity source '%s'", this->auto_intensity_source_->get_name().c_str());
+  ESP_LOGD(TAG, "  Added callback for intensity source '%s'", LOG_STR_ARG(this->auto_intensity_source_->get_name()));
 }
 
 void HT16K33V110Display::dump_config() {
@@ -161,7 +162,8 @@ void HT16K33V110Display::dump_config() {
   LOG_I2C_DEVICE(this);
   if (this->auto_intensity_) 
   {
-      ESP_LOGCONFIG(TAG, "  Intensity is auto adjusted based on %s", this->auto_intensity_source_->get_name().c_str());
+      //ESP_LOGCONFIG(TAG, "  Intensity is auto adjusted based on %s", this->auto_intensity_source_->get_name().c_str());
+      ESP_LOGCONFIG(TAG, "  Intensity is auto adjusted based on %s", LOG_STR_ARG(this->auto_intensity_source_->get_name()));
       ESP_LOGCONFIG(TAG, "  Current intensity: %d", this->intensity_);
   }
   else
@@ -217,24 +219,13 @@ void HT16K33V110Display::display() {
      ESP_LOGD(TAG, "Dimming is updated");
   }
   
-    
-  
-  //if (this->colon_)
-  //{
-  //    calculate_new_intensity();
-  //}
 }
 
 void HT16K33V110Display::calculate_new_intensity()
 {
   uint8_t a_sensor_value = 0;
   if (this->auto_intensity_) {
-    //uint8_t a_sensor_value = 0;
-    //for (number::Number *obj : App.get_numbers()) {
-    //  if (obj->get_name().c_str() != this->auto_intensity_source_) {
-    //    ESP_LOGD(TAG, "Number do not match %s", obj->get_name().c_str() );
-    //    continue;
-    //  }
+
       a_sensor_value = (uint8_t) this->auto_intensity_source_->state;
       ESP_LOGD(TAG, "Measured number value is %d", a_sensor_value);
     //}
